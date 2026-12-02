@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . "/../tools/connexion.php";
-require_once __DIR__ . "/../tools/auth.php";
+require_once __DIR__ . '/../tools/bootstrap.php';
+require_once ROOT_PATH . '/tools/connexion.php';
+require_once ROOT_PATH . '/tools/auth.php';
 
 if (!isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -110,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
 
         // Dossier de destination sur le serveur
-        $uploadDirectory = __DIR__ . '/uploads/profiles/';
+        $uploadDirectory = ROOT_PATH . '/public/uploads/profiles/';
 
         if (
             !is_dir($uploadDirectory) &&
@@ -245,7 +246,7 @@ $comments = $usercom->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-    <link rel="stylesheet" href="../tools/assets/style.css?v=2">
+    <link rel="stylesheet" href="assets/style.css?v=2">
     <script src="js/comments.js" defer></script>
     <script src="js/profile.js" defer></script>
 </head>
@@ -253,13 +254,13 @@ $comments = $usercom->fetchAll(PDO::FETCH_ASSOC);
 <body>
     <main>
         <header>
-            <img id="main-icon" src="../tools/assets/icon.svg" alt="Site Icon">
+            <img id="main-icon" src="assets/icon.svg" alt="Site Icon">
             <nav id="main-nav">
                 <a href="index.php"><img id="home-icon"
                         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAABUUlEQVR4nO2XUW7DIBBE5z7tcTrio7lHPnvwRKKqlEQVgnYxGK9hnoQU25JhHmTBgBBCiMMIj7YkBHADcAdwwaLh46MtJYFJ+KUksBB+CQkhE/5WuBdWmPk7gE8AH4VnlxXCP5lWAg3hp5XAivBbJKQF9PThayW4FcCG8DUSXApgh/BWCe4EsGN4iwRXAsKOB5rSu90I4A4zb1kJLgRwQHirhKnDWyRM85/f0ncc+QHFA2bezbGZDsIfJoGOwg+XQIfhh0kIRxcdAyEzvi5FmV62HQO5MTatBHo7ePxD7CmBXo+efxB7SXj3/vFRIFcD0uufbCaumWp/NgHp7vBV+8JrstVtFRAb29Z+8EtCdfgnb69f5xSQZmginlRAN6IEYMjAJAASAAmABEACIAGQAOw/PjMSAAmABEACIAGQALQ0L/1IgFZAJcsLEEIIIQSm4huBGylKDztbegAAAABJRU5ErkJggg=="
                         alt="home-page"></a>
             </nav>
-            <a href="../tools/logout.php">
+            <a href="logout.php">
                 <img id="logout-icon"
                     src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAhElEQVR4nO3Wyw2AIBBF0asl0BmxEgsx1mVJuhljglsXDuEh8hKWwEn4zEBPpbFM4/uAt+kAqwFwKAE7EJWA6Nk8yxkCAZhVgBHY0hqrAnBlShfxRgwUBrgQ9gDwfM1LEwDPEUgv4f+eYVB+RNExt41iZOpybDU0JNYEwNRtuakAPZTKCVq5tsvI/7GqAAAAAElFTkSuQmCC"
                     alt="exit">
@@ -336,7 +337,7 @@ $comments = $usercom->fetchAll(PDO::FETCH_ASSOC);
                                 <div class="profile-comment-details">
                                     <div class="profile-comment-author">
                                         <img class="user-avatar"
-                                            src="<?= htmlspecialchars($comment['author_photo_path'] ?: '../tools/assets/icon.svg', ENT_QUOTES, 'UTF-8') ?>"
+                                            src="<?= htmlspecialchars($comment['author_photo_path'] ?: 'assets/icon.svg', ENT_QUOTES, 'UTF-8') ?>"
                                             alt="">
                                         <a href="profile.php?id=<?= (int) $comment['author_id'] ?>">
                                             <?= htmlspecialchars($comment['author_name'], ENT_QUOTES, 'UTF-8') ?>
@@ -371,7 +372,7 @@ $comments = $usercom->fetchAll(PDO::FETCH_ASSOC);
                                     <div class="profile-post-author">
                                         <a class="avatar-link" href="profile.php?id=<?= (int) $user_id ?>">
                                             <img class="user-avatar"
-                                                src="<?= htmlspecialchars($user['pp_path'] ?: '../tools/assets/icon.svg', ENT_QUOTES, 'UTF-8') ?>"
+                                                src="<?= htmlspecialchars($user['pp_path'] ?: 'assets/icon.svg', ENT_QUOTES, 'UTF-8') ?>"
                                                 alt="">
                                         </a>
                                         <a href="profile.php?id=<?= (int) $user_id ?>">
@@ -407,7 +408,7 @@ $comments = $usercom->fetchAll(PDO::FETCH_ASSOC);
                                             <li class="post-comment">
                                                 <a class="avatar-link" href="profile.php?id=<?= (int) $comment['author_id'] ?>">
                                                     <img class="user-avatar"
-                                                        src="<?= htmlspecialchars($comment['author_photo_path'] ?: '../tools/assets/icon.svg', ENT_QUOTES, 'UTF-8') ?>"
+                                                        src="<?= htmlspecialchars($comment['author_photo_path'] ?: 'assets/icon.svg', ENT_QUOTES, 'UTF-8') ?>"
                                                         alt="">
                                                 </a>
                                                 <a class="comment-author" href="profile.php?id=<?= (int) $comment['author_id'] ?>">

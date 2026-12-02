@@ -41,3 +41,17 @@ Au format mobile certains éléments disparaissent, changent de taille ou encore
 💡 Suggestions
 Uploader des photos sur son profil
 Ajouter l'authentification par mot de passe en plus du pseudo
+
+## Déploiement sur un serveur
+
+Configure le serveur web pour que sa racine publique (`DocumentRoot`) pointe vers le dossier `public/`. Les pages accessibles par le navigateur sont dans ce dossier; les scripts partagés et la configuration PHP restent dans `tools/`, hors de la racine publique.
+
+Configure les identifiants MySQL du serveur dans `tools/connexion.php` et importe `sql/instacramme.sql`. Le serveur PHP doit disposer de PDO MySQL et avoir le droit d'écrire dans `public/uploads/` (notamment `post/` et `profiles/`). Les dossiers d'upload peuvent être créés par l'application.
+
+Après mise en ligne, connecte-toi via `/login.php`. Si la base de données existante contient encore l'ancien chemin d'avatar par défaut, adapte-le une fois :
+
+```sql
+UPDATE user
+SET pp_path = 'assets/icon.svg'
+WHERE pp_path = '../tools/assets/icon.svg';
+```

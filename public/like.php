@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . "/../tools/auth.php";
-require_once __DIR__ . "/../tools/connexion.php";
+require_once __DIR__ . '/../tools/bootstrap.php';
+require_once ROOT_PATH . '/tools/connexion.php';
+require_once ROOT_PATH . '/tools/auth.php';
 
 header('Content-Type: application/json; charset=utf-8');
 

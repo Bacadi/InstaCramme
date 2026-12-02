@@ -31,9 +31,9 @@ CREATE TABLE `comment` (
   `id` int NOT NULL,
   `user_id` int NOT NULL,
   `photo_id` int NOT NULL,
-  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL,
   `written_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
 --
 -- Dumping data for table `comment`
@@ -53,7 +53,7 @@ CREATE TABLE `like` (
   `id` int NOT NULL,
   `user_id` int NOT NULL,
   `photo_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
 --
 -- Dumping data for table `like`
@@ -77,7 +77,7 @@ CREATE TABLE `photo` (
   `description` varchar(200) NOT NULL DEFAULT '',
   `posted_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `image_path` text NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
 --
 -- Dumping data for table `photo`
@@ -100,7 +100,7 @@ CREATE TABLE `user` (
   `password` varchar(255) NOT NULL,
   `pp_path` varchar(255) NOT NULL,
   `bio` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
 --
 -- Dumping data for table `user`

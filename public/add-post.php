@@ -1,12 +1,13 @@
 <?php
 session_start();
-require_once __DIR__ . "/../tools/connexion.php";
-require_once __DIR__ . "/../tools/auth.php";
+require_once __DIR__ . '/../tools/bootstrap.php';
+require_once ROOT_PATH . '/tools/connexion.php';
+require_once ROOT_PATH . '/tools/auth.php';
 
 $currentUserId = (int) $_SESSION['user_id'];
 $profilePhotoQuery = $pdo->prepare("SELECT pp_path FROM user WHERE id = ?");
 $profilePhotoQuery->execute([$currentUserId]);
-$profilePhoto = $profilePhotoQuery->fetchColumn() ?: "../tools/assets/icon.svg";
+$profilePhoto = $profilePhotoQuery->fetchColumn() ?: 'assets/icon.svg';
 
 $errors = [];
 
@@ -43,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$errors) {
-        $uploadDir = __DIR__ . '/uploads/post/';
+        $uploadDir = ROOT_PATH . '/public/uploads/post/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
@@ -71,17 +72,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Post</title>
-    <link rel="stylesheet" href="../tools/assets/style.css">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
     <main>
         <header>
-            <img id="main-icon" src="../tools/assets/icon.svg" alt="Site Icon">
+            <img id="main-icon" src="assets/icon.svg" alt="Site Icon">
             <nav id="main-nav">
                 <a href="profile.php?id=<?= $currentUserId ?>"><img id="profile-icon" src="<?= htmlspecialchars($profilePhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Photo de profil"></a>
             </nav>
-            <a href="../tools/logout.php">
+            <a href="logout.php">
                 <img id="logout-icon"
                     src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAhElEQVR4nO3Wyw2AIBBF0asl0BmxEgsx1mVJuhljglsXDuEh8hKWwEn4zEBPpbFM4/uAt+kAqwFwKAE7EJWA6Nk8yxkCAZhVgBHY0hqrAnBlShfxRgwUBrgQ9gDwfM1LEwDPEUgv4f+eYVB+RNExt41iZOpybDU0JNYEwNRtuakAPZTKCVq5tsvI/7GqAAAAAElFTkSuQmCC"
                     alt="exit">

@@ -1,6 +1,7 @@
 <?php
 session_start();
-require_once __DIR__ . "/../tools/connexion.php";
+require_once __DIR__ . '/bootstrap.php';
+require_once ROOT_PATH . '/tools/connexion.php';
 
 const USERNAME_MAX_LENGTH = 100;
 $warning = '';
@@ -32,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare(
                 'INSERT INTO user (username, password, pp_path, bio) VALUES (?, ?, ?, ?)'
             );
-            $stmt->execute([$username, $hash, '../tools/assets/icon.svg', '']);
+            $stmt->execute([$username, $hash, 'assets/icon.svg', '']);
             $userId = $pdo->lastInsertId();
         }
 
@@ -40,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_regenerate_id(true);
             $_SESSION['user_id'] = (int) $userId;
             $_SESSION['username'] = $username;
-            header('Location: ../public/index.php');
+            header('Location: index.php');
             exit;
         }
     }
@@ -53,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InstaCramme Login</title>
-    <link rel="stylesheet" href="../tools/assets/style.css">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>

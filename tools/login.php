@@ -53,14 +53,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InstaCramme Login</title>
+    <title>Cramme Login</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
 
     <section id="login-section">
-        <h1>Connexion à InstaCramme</h1>
+        <h1>Connexion à Cramme</h1>
         <p>Pas encore de compte ? Saisis un nouveau pseudo et un mot de passe : ton compte sera créé automatiquement.</p>
         <?php if ($warning): ?>
             <p class="error">

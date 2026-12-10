@@ -58,7 +58,7 @@ if ($photos) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InstaCramme Main</title>
+    <title>Cramme Main</title>
     <link rel="stylesheet" href="assets/style.css">
     <script src="js/comments.js" defer></script>
 </head>
@@ -80,7 +80,7 @@ if ($photos) {
         </header>
 
         <section id="main-index-section">
-            <h1 class="fx-ember">InstaCramme</h1>
+            <h1 class="fx-ember">Cramme</h1>
             <div id="img-container">
                 <?php foreach ($photos as $photo): ?>
                     <article class="brule">
